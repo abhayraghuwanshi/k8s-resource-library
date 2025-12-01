@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: metricbeat-config
+data:
+  metricbeat.yml: "metricbeat.modules:
+  - module: system
+    metricsets: ["cpu", "load", "memory", "network"]
+    period: 10s
+"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-with-metricbeat
+  labels:
+    app: sample-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sample-app
+  template:
+    metadata:
+      labels:
+        app: sample-app
+    spec:
+      containers:
+        - name: app
+          image: nginx
+          ports:
+            - containerPort: 80
+          envFrom:
+            - configMapRef:
+                name: metricbeat-config
