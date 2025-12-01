@@ -53,5 +53,15 @@
             "logging",
             "sidecar"
         ]
+    },
+    {
+        "id": "multi-cloud",
+        "title": "Multi-Cloud Architecture",
+        "folder": "multi-cloud",
+        "path": "multi-cloud/all.yaml",
+        "tags": [
+            "deployment",
+            "secret"
+        ]
     }
 ]
