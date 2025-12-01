@@ -1,0 +1,37 @@
+# Title: Fluentd Sidecar Logging
+# Description: Deployment using Fluentd sidecar for log forwarding.
+# Tags: fluentd, logging, sidecar, observability
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-with-fluentd
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: log-app
+  template:
+    metadata:
+      labels:
+        app: log-app
+    spec:
+      containers:
+        - name: app
+          image: nginx
+          volumeMounts:
+            - name: logs
+              mountPath: /var/log/app
+
+        - name: fluentd
+          image: fluent/fluentd:latest
+          env:
+            - name: FLUENTD_ARGS
+              value: "--no-supervisor"
+          volumeMounts:
+            - name: logs
+              mountPath: /fluentd/log
+
+      volumes:
+        - name: logs
+          emptyDir: {}

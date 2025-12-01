@@ -1,0 +1,57 @@
+[
+    {
+        "id": "metricbeat-sidecar",
+        "title": "Metricbeat Sidecar Deployment",
+        "folder": "metricbeat-sidecar",
+        "path": "metricbeat-sidecar/all.yaml",
+        "tags": [
+            "metricbeat",
+            "sidecar",
+            "elastic",
+            "observability"
+        ]
+    },
+    {
+        "id": "nodejs-deployment",
+        "title": "Node.js Deployment",
+        "folder": "nodejs-deployment",
+        "path": "nodejs-deployment/all.yaml",
+        "tags": [
+            "nodejs",
+            "deployment"
+        ]
+    },
+    {
+        "id": "ingress-basic",
+        "title": "Basic Ingress",
+        "folder": "ingress-basic",
+        "path": "ingress-basic/all.yaml",
+        "tags": [
+            "ingress",
+            "nginx",
+            "http"
+        ]
+    },
+    {
+        "id": "redis-statefulset",
+        "title": "Redis StatefulSet",
+        "folder": "redis-statefulset",
+        "path": "redis-statefulset/all.yaml",
+        "tags": [
+            "redis",
+            "statefulset",
+            "pvc"
+        ]
+    },
+    {
+        "id": "fluentd-sidecar",
+        "title": "Fluentd Sidecar Deployment",
+        "folder": "fluentd-sidecar",
+        "path": "fluentd-sidecar/all.yaml",
+        "tags": [
+            "fluentd",
+            "logging",
+            "sidecar"
+        ]
+    }
+]
